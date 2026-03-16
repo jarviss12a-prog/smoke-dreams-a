@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smoke Dreams LLC — Premium Smoke Shop | Lincoln Park, Chicago</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0d;--accent:#7c3aed;--accent-light:#a78bfa;--text:#f5f5f5;--text-muted:#a1a1aa;--card-bg:#161616;--border:#2a2a2a}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--accent-light);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-0.5px}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--text-muted);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--accent-light)}
+.nav-cta{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:8px;font-weight:600;font-size:.85rem;transition:background .2s}
+.nav-cta:hover{background:#6d28d9;color:#fff}
+.mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;background:linear-gradient(135deg,rgba(124,58,237,.15) 0%,rgba(13,13,13,1) 50%,rgba(124,58,237,.08) 100%)}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 30% 20%,rgba(124,58,237,.2) 0%,transparent 60%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-badge{display:inline-block;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);color:var(--accent-light);padding:.35rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:1rem;letter-spacing:-1.5px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:550px;margin:0 auto 2rem}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.75rem 1.8rem;border-radius:10px;font-weight:600;font-size:.95rem;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary{background:var(--accent);color:#fff;border:none}
+.btn-primary:hover{background:#6d28d9;color:#fff;transform:translateY(-2px)}
+.btn-outline{border:1.5px solid var(--border);color:var(--text);background:transparent}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent-light);transform:translateY(-2px)}
+
+/* SECTION */
+section{padding:5rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{display:inline-block;color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:.75rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:1rem;letter-spacing:-1px}
+.section-desc{color:var(--text-muted);max-width:600px;margin-bottom:3rem}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.product-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .25s}
+.product-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px rgba(124,58,237,.15)}
+.product-icon{width:48px;height:48px;border-radius:12px;background:rgba(124,58,237,.1);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.product-card h3{font-size:1.15rem;font-weight:600;margin-bottom:.5rem}
+.product-card p{color:var(--text-muted);font-size:.9rem;line-height:1.5}
+
+/* STUDENT DISCOUNT */
+.student-section{background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(124,58,237,.03));border-top:1px solid rgba(124,58,237,.2);border-bottom:1px solid rgba(124,58,237,.2)}
+.student-inner{max-width:900px;margin:0 auto;text-align:center}
+.student-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;padding:.6rem 1.5rem;border-radius:50px;font-size:1.1rem;font-weight:700;margin-bottom:1.5rem}
+.student-inner h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin-bottom:1rem}
+.student-inner p{color:var(--text-muted);font-size:1.05rem;max-width:500px;margin:0 auto}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-img{width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--border)}
+.about-text h3{font-size:1.3rem;font-weight:600;margin-bottom:1rem;color:var(--accent-light)}
+.about-text p{color:var(--text-muted);margin-bottom:1rem;font-size:.95rem}
+
+/* HOURS */
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.hours-card,.location-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:2.5rem}
+.hours-card h3,.location-card h3{font-size:1.2rem;font-weight:600;margin-bottom:1.5rem;color:var(--accent-light)}
+.hours-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);color:var(--text-muted);font-size:.95rem}
+.hours-row:last-child{border:none}
+.hours-row span:first-child{color:var(--text)}
+.location-card p{color:var(--text-muted);margin-bottom:.75rem;font-size:.95rem}
+.location-card .address{color:var(--text);font-weight:500;font-size:1.05rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-logo{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+.footer-logo span{color:var(--accent)}
+footer p{color:var(--text-muted);font-size:.85rem;margin-bottom:.3rem}
+.footer-credit{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.8rem}
+.footer-credit a{color:var(--accent-light)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mobile-toggle{display:block}
+  .about-grid,.hours-grid{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:1fr}
+  section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+  <div class="nav-logo">Smoke <span>Dreams</span></div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Visit Us</a>
+  <button class="mobile-toggle" aria-label="Menu">☰</button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+  <div class="hero-badge">Lincoln Park • Chicago</div>
+  <h1>Your Premium <span>Smoke Shop</span> Experience</h1>
+  <p>Curated tobacco, delta &amp; cannabis products, hookah supplies, hand-blown glass, and more — right in the heart of DePaul.</p>
+  <div class="hero-buttons">
+    <a href="#contact" class="btn btn-primary">📍 Shop In-Store</a>
+    <a href="#products" class="btn btn-outline">Browse Categories</a>
+  </div>
+</div>
+</section>
+
+<section id="products">
+<div class="section-inner">
+  <div class="section-label">What We Carry</div>
+  <h2 class="section-title">Product Categories</h2>
+  <p class="section-desc">From premium tobacco to the latest delta products — we stock everything you need under one roof.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">🍂</div>
+      <h3>Tobacco &amp; Cigars</h3>
+      <p>Premium cigarettes, hand-rolled cigars, rolling papers, and loose-leaf blends from top brands.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🌿</div>
+      <h3>Delta &amp; Cannabis</h3>
+      <p>Delta-8, Delta-9, HHC, and CBD products — gummies, vapes, tinctures, and flower.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">💨</div>
+      <h3>Hookah &amp; Shisha</h3>
+      <p>Full hookah setups, premium shisha flavors, coals, hoses, and all accessories you need.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔮</div>
+      <h3>Glass Pipes</h3>
+      <p>Hand-blown glass pipes, bubblers, bongs, and rigs — local artists and top-shelf brands.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🍬</div>
+      <h3>Edibles</h3>
+      <p>Gummies, chocolates, brownies, and more — carefully curated selection of infused treats.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">⚡</div>
+      <h3>E-Cigs &amp; Vape</h3>
+      <p>Disposable vapes, pod systems, e-liquids, coils, and all vaping accessories.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="student-section">
+<div class="student-inner">
+  <div class="student-badge">🎓 STUDENT DEAL</div>
+  <h2>DePaul Students Get 20% Off</h2>
+  <p>Just show your valid student ID at checkout. Right in your neighborhood — walk over between classes.</p>
+</div>
+</section>
+
+<section id="about">
+<div class="section-inner">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">About Smoke Dreams</h2>
+  <div class="about-grid">
+    <div>
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Smoke Dreams Shop Interior" class="about-img" loading="lazy">
+    </div>
+    <div class="about-text">
+      <h3>Lincoln Park's Go-To Smoke Shop</h3>
+      <p>Located at the heart of DePaul's campus neighborhood, Smoke Dreams has been serving Chicago's North Side with a curated selection of premium smoking accessories, delta products, and more.</p>
+      <p>We pride ourselves on knowledgeable staff, competitive prices, and a welcoming atmosphere. Whether you're a seasoned connoisseur or just exploring, we've got you covered.</p>
+      <p>We're also an authorized <strong>UPS Access Point</strong> — pick up and drop off packages while you shop!</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="hours">
+<div class="section-inner">
+  <div class="section-label">Visit Us</div>
+  <h2 class="section-title">Hours &amp; Location</h2>
+  <div class="hours-grid">
+    <div class="hours-card">
+      <h3>Store Hours</h3>
+      <div class="hours-row"><span>Monday</span><span>10:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span>Tuesday</span><span>10:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span>Wednesday</span><span>10:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span>Thursday</span><span>10:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span>Friday</span><span>10:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span>10:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>11:00 AM – 9:00 PM</span></div>
+    </div>
+    <div class="location-card" id="contact">
+      <h3>Find Us</h3>
+      <p class="address">📍 2527 N Lincoln Ave<br>Chicago, IL 60614</p>
+      <p>📞 <a href="tel:+17736616039">(773) 661-6039</a></p>
+      <p>✉️ <a href="mailto:smokedreams2@icloud.com">smokedreams2@icloud.com</a></p>
+      <p style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">📦 <strong>UPS Access Point</strong> — Package pickup &amp; drop-off available in store</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-logo">Smoke <span>Dreams</span> LLC</div>
+  <p>2527 N Lincoln Ave, Chicago, IL 60614</p>
+  <p>(773) 661-6039 • smokedreams2@icloud.com</p>
+  <div class="footer-credit">Website by <a href="https://cornerdigitalgroup.com" target="_blank">Corner Digital Group</a></div>
+</div>
+</footer>
+
+</body>
+</html>
